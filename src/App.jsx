@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 import { supabase } from "./lib/supabase";
+import useOnlineStatus from "./Hooks/useOnlineStatus/useOnlineStatus";
 import {
   clearSession,
   fetchUserProfileImage,
@@ -12,8 +13,11 @@ import {
   initializeAuth,
   setSession,
 } from "./Redux/Store/authSlice";
+import AlertError from "./Components/AlertError/AlertError";
 
 function App() {
+  const isOnline = useOnlineStatus();
+
   const dispatch = useDispatch();
   const { session } = useSelector((state) => state.auth);
 
@@ -76,7 +80,10 @@ function App() {
 
   const routes = useRoutes(route);
 
-  return <>{routes}</>;
+  return <>
+    {!isOnline && <AlertError type={"useOffline"} duration={989898989898}/>}
+    {routes}
+  </>;
 }
 
 export default App;

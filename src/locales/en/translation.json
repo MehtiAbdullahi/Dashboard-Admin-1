@@ -437,6 +437,10 @@
     "updateProductPrice": {
       "title": "Error",
       "text": "Please enter the product price"
+    },
+    "useOffline": {
+      "title": "Error",
+      "text": "You are not connected to the internet."
     }
   },
   "statusPage": {

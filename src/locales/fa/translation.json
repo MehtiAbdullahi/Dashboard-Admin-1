@@ -437,6 +437,10 @@
     "updateProductPrice": {
       "title": "خطا",
       "text": "لطفا قیمت محصول رو بنویسید"
+    },
+    "useOffline": {
+      "title": "خطا",
+      "text": "شما به اینترنت متصل نیستید"
     }
   },
   "statusPage": {

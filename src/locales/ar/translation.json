@@ -437,6 +437,10 @@
     "updateProductPrice": {
       "title": "خطأ",
       "text": "يرجى إدخال سعر المنتج"
+    },
+    "useOffline": {
+      "title": "خطأ",
+      "text": "أنت لست متصلاً بالإنترنت."
     }
   },
   "statusPage": {
