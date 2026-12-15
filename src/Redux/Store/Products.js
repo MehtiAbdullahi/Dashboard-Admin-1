@@ -6,7 +6,7 @@ export const getAllProducts = createAsyncThunk(
   "get/getAllProducts",
   async (_, { rejectWithValue }) => {
     const { data: productData, error: productError } = await supabase
-      .from("products")
+      .from("dashboard_products")
       .select("*");
 
     if (productError) {
@@ -35,7 +35,7 @@ export const getProductsPage = createAsyncThunk(
     const end = start + pageSize - 1;
 
     const { data, error, count } = await supabase
-      .from("products")
+      .from("dashboard_products")
       .select("*", { count: "exact" })
       .order("id", { ascending: true })
       .range(start, end);
