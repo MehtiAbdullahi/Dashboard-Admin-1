@@ -2,6 +2,8 @@
 
 A multilingual admin dashboard with role-based access, built with React, Vite and Supabase.
 
+> 🚧 This project is under active development. More features are coming soon.
+
 🔗 **[Live Demo](https://mehtiabdullahi.github.io/Dashboard-Admin-1/dashboard)** (the dashboard requires an admin account)
 
 ![Dashboard](./public/image/readme/Dashboard.png)
