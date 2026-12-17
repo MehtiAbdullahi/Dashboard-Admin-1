@@ -1,16 +1,69 @@
-# React + Vite
+# 📊 Admin Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A multilingual admin dashboard with role-based access, built with React, Vite and Supabase.
 
-Currently, two official plugins are available:
+🔗 **[Live Demo](https://mehtiabdullahi.github.io/Dashboard-Admin-1/dashboard)** (the dashboard requires an admin account)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![Dashboard](./public/image/readme/Dashboard.png)
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Sign up and log in with Supabase Auth, with admin-only routes
+- English, Persian and Arabic, with RTL layout support
+- Light and dark themes
+- Product and user data from Supabase
+- Charts (Recharts) and a calendar (FullCalendar)
+- Lazy-loaded pages and an offline alert
 
-## Expanding the ESLint configuration
+## 📄 Pages
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Dashboard, Products, Favorites, Inbox, Order Lists, Product Stock, Pricing, Calendar, To-Do, Contact, Invoice, UI Elements, Team, Table, Users and Account Management.
+
+## 🛠️ Tech Stack
+
+| Area    | Tools                                               |
+| ------- | --------------------------------------------------- |
+| Core    | React 19, Vite, React Router                        |
+| State   | Redux Toolkit                                       |
+| Backend | Supabase (Auth, Database, Storage)                  |
+| UI      | Material UI, Bootstrap, Tailwind CSS, Framer Motion |
+| i18n    | i18next                                             |
+
+## 🚀 Getting Started
+
+You need Node.js 20.19+ and a [Supabase](https://supabase.com) project.
+
+```bash
+git clone https://github.com/MehtiAbdullahi/Dashboard-Admin-1.git
+cd Dashboard-Admin-1
+npm install
+```
+
+Create a `.env` file in the project root:
+
+```env
+VITE_SUPABASE_URL=your-project-url
+VITE_SUPABASE_ANON_KEY=your-anon-key
+```
+
+The app expects these in your Supabase project:
+
+- Tables: `profiles`, `dashboard_products`
+- Storage buckets: `product-images`, `users-image`
+- A user with the `admin` role in `profiles`
+
+```bash
+npm run dev
+```
+
+## 📦 Deployment
+
+```bash
+npm run deploy
+```
+
+Builds the app and publishes it to GitHub Pages.
+
+## 👨‍💻 Developer
+
+**Mehti Abdullahi** — [@MehtiAbdullahi](https://github.com/MehtiAbdullahi)
