@@ -8,12 +8,13 @@ A multilingual admin dashboard with role-based access, built with React, Vite an
 
 ## ✨ Features
 
-- Sign up and log in with Supabase Auth, with admin-only routes
-- English, Persian and Arabic, with RTL layout support
-- Light and dark themes
-- Product and user data from Supabase
-- Charts (Recharts) and a calendar (FullCalendar)
-- Lazy-loaded pages and an offline alert
+- **Authentication:** Sign up and log in to your account
+- **Account management:** Update your account information
+- **Favorites:** Add and remove products from your favorites list
+- **User management:** View all users and change each user's access role
+- **Product management:** Edit the details of any product
+- **Multilingual UI:** English, Persian and Arabic with RTL support
+- **Dashboard UI:** Light and dark themes, charts and a calendar
 
 ## 📄 Pages
 
@@ -21,13 +22,13 @@ Dashboard, Products, Favorites, Inbox, Order Lists, Product Stock, Pricing, Cale
 
 ## 🛠️ Tech Stack
 
-| Area    | Tools                                               |
-| ------- | --------------------------------------------------- |
-| Core    | React 19, Vite, React Router                        |
-| State   | Redux Toolkit                                       |
-| Backend | Supabase (Auth, Database, Storage)                  |
-| UI      | Material UI, Bootstrap, Tailwind CSS, Framer Motion |
-| i18n    | i18next                                             |
+| Area    | Tools                              |
+| ------- | ---------------------------------- |
+| Core    | React 19, Vite, React Router       |
+| State   | Redux Toolkit                      |
+| Backend | Supabase (Auth, Database, Storage) |
+| UI      | Material UI, Framer Motion         |
+| i18n    | i18next                            |
 
 ## 🚀 Getting Started
 
