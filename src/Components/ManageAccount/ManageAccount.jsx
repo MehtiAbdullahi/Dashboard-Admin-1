@@ -3,7 +3,7 @@ import Input from "../Input/Input";
 import style from "./ManageAccount.module.css";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useRef, useState } from "react";
-import { getUser, updateUser } from "../../Redux/Store/Users";
+import { getUser, updateUserInfo } from "../../Redux/Store/Users";
 import { fetchUserProfileImage } from "../../Redux/Store/authSlice";
 import { AnimatePresence } from "framer-motion";
 import Loader from "../Loader/Loader";
@@ -98,23 +98,18 @@ function ManageAccount() {
   const seveUserInfo = async (e) => {
     e.preventDefault();
 
-    let imagePath = formValues.profile_img;
+    const { profile_img, ...updatedUser } = formValues;
 
-    if (formValues.profile_img instanceof File) {
-      imagePath = await uploadImg(formValues.profile_img);
-
-      if (!imagePath) {
-        return;
-      }
+    if (profile_img instanceof File) {
+      const imagePath = await uploadImg(profile_img);
+      if (!imagePath) return;
+      updatedUser.profile_img = imagePath;
     }
 
-    const updatedUser = {
-      ...formValues,
-      profile_img: imagePath,
-    };
-
     try {
-      await dispatch(updateUser(updatedUser)).unwrap();
+      await dispatch(
+        updateUserInfo({ id: user.id, newInfo: updatedUser }),
+      ).unwrap();
 
       // بعد از ذخیره موفق، Redux رو آپدیت می‌کنیم تا هم اینجا هم Navbar عکس جدید رو ببینن
       dispatch(fetchUserProfileImage());
@@ -124,7 +119,6 @@ function ManageAccount() {
 
       setLoggedInUser((prev) => ({
         ...prev,
-        profile_img: imagePath,
       }));
 
       console.log("User updated successfully");

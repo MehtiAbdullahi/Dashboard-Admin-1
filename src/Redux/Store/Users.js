@@ -44,6 +44,28 @@ export const updateUser = createAsyncThunk(
       .select()
       .single();
 
+    console.log(role);
+
+    if (error) {
+      return rejectWithValue(error.message);
+    }
+
+    return data;
+  },
+);
+
+export const updateUserInfo = createAsyncThunk(
+  "update/updateUserInfo",
+  async ({ id, newInfo }, { rejectWithValue }) => {
+    const { data, error } = await supabase
+      .from("profiles")
+      .update(newInfo)
+      .eq("id", id)
+      .select()
+      .single();
+
+    console.log(newInfo);
+
     if (error) {
       return rejectWithValue(error.message);
     }
@@ -108,6 +130,29 @@ const usersReducer = createSlice({
         }
       })
       .addCase(updateUser.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      .addCase(updateUserInfo.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(updateUserInfo.fulfilled, (state, action) => {
+        state.loading = false;
+
+        const newDatas = action.payload;
+
+        const index = state.users.findIndex((user) => user.id === newDatas.id);
+
+        if (index !== -1) {
+          state.users[index] = {
+            ...state.users[index],
+            ...newDatas,
+          };
+        }
+      })
+      .addCase(updateUserInfo.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       });
