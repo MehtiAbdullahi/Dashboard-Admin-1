@@ -1,0 +1,1 @@
+import{Y as e,ft as t,lt as n,nt as r}from"./index-132ncDA4.js";import{n as i}from"./tb-CcOyTnlX.js";var a={"error-wrapper":`_error-wrapper_1ptwv_1`};n();var o=r();function s({titleKey:t}){let{t:n}=e();return(0,o.jsxs)(`div`,{className:a[`error-wrapper`],children:[(0,o.jsx)(i,{}),(0,o.jsx)(`span`,{children:n(`errors.${t}`)})]})}var c=s;export{c as t};

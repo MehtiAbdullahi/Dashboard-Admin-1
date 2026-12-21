@@ -1,0 +1,1 @@
+import{nt as e}from"./index-132ncDA4.js";var t=e();function n(){return(0,t.jsx)(`div`,{children:`Settings`})}var r=n;export{r as default};
