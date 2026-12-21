@@ -20,7 +20,6 @@ function ProductBox({
   hasEditBtn = true,
 }) {
   const [openModal, setOpenModal] = useState(false);
-  const [modalId, setModalId] = useState();
 
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -42,16 +41,11 @@ function ProductBox({
     );
   };
 
-  const openModalHandler = (id) => {
-    setModalId(id);
-    setOpenModal(true);
-  };
-
   return (
     <>
       {openModal && (
         <EditProductModal
-          productId={modalId}
+          productId={id}
           closeModalUpdate={() => setOpenModal(false)}
         />
       )}
@@ -95,7 +89,7 @@ function ProductBox({
           </div>
           {hasEditBtn && (
             <div className={style["product__edit-btn"]}>
-              <Link onClick={() => openModalHandler(id)}>
+              <Link onClick={() => setOpenModal(true)}>
                 <span>{t("products.editProduct")}</span>
               </Link>
             </div>

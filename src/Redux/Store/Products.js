@@ -150,7 +150,7 @@ const productsReducer = createSlice({
     updateProduct(state, action) {
       const { id, changes } = action.payload;
 
-      const product = state.products.find((p) => p.id === id);
+      const product = state.paginatedProducts.find((p) => p.id === id);
 
       if (product) {
         Object.assign(product, changes);

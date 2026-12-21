@@ -23,8 +23,9 @@ function EditProductModal({ productId, closeModalUpdate }) {
   const fileInputRef = useRef(null);
 
   const { t } = useTranslation();
-  const { products } = useSelector((state) => state.products);
-  const currentProduct = products.find((p) => p.id === productId);
+  const { paginatedProducts } = useSelector((state) => state.products);
+
+  const currentProduct = paginatedProducts.find((p) => p.id === productId);
   const { id, title, price, image } = currentProduct;
 
   const [pTitle, setPTitle] = useState(title);
